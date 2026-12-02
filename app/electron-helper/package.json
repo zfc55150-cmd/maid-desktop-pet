@@ -1,7 +1,7 @@
 {
   "name": "dsh-pet-electron-helper",
-  "version": "1.2.3-release-notice.8",
-  "releaseTag": "v1.0.12",
+  "version": "1.2.3-release-notice.9",
+  "releaseTag": "v1.0.13",
   "private": true,
   "description": "dsh-pet desktop helper — Electron transparent overlay window",
   "main": "main.js"

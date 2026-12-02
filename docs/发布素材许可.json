@@ -2113,5 +2113,665 @@
     "license": "MIT License (project-original)",
     "evidence": "scripts/generate-portable-public-assets.py",
     "redistributable": true
+  },
+  "184fa325c8c67694f8a54a0dc4235d1fbba841a07b11582d58bec0dc654fba7f": {
+    "file": "assets/frontidle.png",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 管线非商业衍生生成的全身待机基准立绘",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "481023794b994e2239f11c97f0971f27682e29573e231df31622fdb6b2e1e5d2": {
+    "file": "media/atocbridge.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/atocbridge.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "45d873d8f5b5d323d3ed2c0683ce8540fca06d1622cc62692bd631633b679431": {
+    "file": "media/bodybalance.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/bodybalance.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "a961bd96b5e1ffad47ff6934ab76761c403c7fe493409179cd3200a2dc448899": {
+    "file": "media/bow.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/bow.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "1410e47a91578f5d2fb0936536f14c4d0bcd7afa1695b160bb2c1f78ce295b27": {
+    "file": "media/brelaxed.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/brelaxed.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "6ddcf8e22c5a51c0e495946eb80cd7a17beaa607c993056e294d67b8e7048039": {
+    "file": "media/btoabridge.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/btoabridge.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "6794a527ad35a83f39901ca1ebd7c45c93072ed819c9bca9ab6ccf526e6e178c": {
+    "file": "media/cbrushfringe.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/cbrushfringe.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "a56c01faac55131250f8b01ef274a98b8ba4e6ad564e7a57505d77c57ec6b9d5": {
+    "file": "media/challengeaccept.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/challengeaccept.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "f9ba5569ec8f55a100413772c1e00a5c3de80af606a8349503332d3d19f32613": {
+    "file": "media/chandsrest.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/chandsrest.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "b3c5257a7d1bf0656632b921c0ed39c8489f766190586685611fe115466ebc62": {
+    "file": "media/cheekpuff.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/cheekpuff.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "8819c5887e321de7a0a49fbaa47aaee70e93413ece275f333473c4de21680d4d": {
+    "file": "media/cnoticeuser.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/cnoticeuser.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "527d45b5291e0f1f11a34e74216d1a17ff58ee6b224fc0bc5b653abd21987c4d": {
+    "file": "media/complimentavert.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/complimentavert.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "ed85ea8403ae29671748bf2c5872902f9874cfaa2dd43e2079cbd9ff4260d608": {
+    "file": "media/complimentreturn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/complimentreturn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "453a88f8f04dc8fda65626eb95cfab38e80d6a651400c0a06a700e44eefeda3d": {
+    "file": "media/confused.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/confused.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "a8fe5c5dfdda59db630e66f1f4aa7f41d077f830f806c66c694651eb1ba1e7d3": {
+    "file": "media/confusedquiet.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/confusedquiet.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "5084341833baed66115f965644771fca39886467a7a9a36bd04b3e092b9deb07": {
+    "file": "media/csmallweightsettle.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/csmallweightsettle.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "8014e9094a5afa38685c9143ffdecabae9ce78edb3b52900b8ae62104085f517": {
+    "file": "media/csoftbreathblink.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/csoftbreathblink.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "eceef5d8431a9137a4feb033afa4979596e5a0faf708658e4b3e63b3497c7a7f": {
+    "file": "media/csuppressedyawn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/csuppressedyawn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "6790936151a0aa6626fafc783a2fd843e5d6df5742a598c2c471d744a9854b4a": {
+    "file": "media/ctailtipsettle.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/ctailtipsettle.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "c3ce5b2639995270f062795ee073a754ca4d9a2b61cda57444e0fce0e003cfd0": {
+    "file": "media/draglanding.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/draglanding.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "d9e8e5e2e6502ace0dc535ab8198b0d0762a1d3c0a1270c17ef4c414ef580d6e": {
+    "file": "media/dragonflame.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/dragonflame.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "8e04e3fa37985ccdcbbcf1421b5ecf8c551118615424c449236979eee4e79d13": {
+    "file": "media/fanmishap.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/fanmishap.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "ae2a92403b07080b65dd42fe108d3b4b33d2e43dac70b8f501b95e2365dd2be3": {
+    "file": "media/fanmishapreturn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/fanmishapreturn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "ed70bf41def8d4f635b311f8d371d93ad08002a46c59372626a67fce32793806": {
+    "file": "media/flutter.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/flutter.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "0b0dd640193c3bfbf5415956f5819dbdc8c15bf884ce57495ac326751743b96b": {
+    "file": "media/flutterplay.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/flutterplay.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "a83f990cf0f0f3e946832c976bb713cd04a865021b28377e035a89dffab95920": {
+    "file": "media/footrelax.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/footrelax.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "529ef7a492a143f6d94c817c94d40d4eed630e81a3848d87906bcee9d97f06a8": {
+    "file": "media/frontidle.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/frontidle.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "2682019611df257bc6a89c122c7b204d755660e63cbe3ce114e17efa9e645e26": {
+    "file": "media/frontlanding.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/frontlanding.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "4d3136f27ee4eb64546beeed23326cf88728b1cfa083ff93bf998395147350aa": {
+    "file": "media/frontpose.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/frontpose.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "1399dff1e439525b0eb16192bc6bb2a0baaf8d0ad7d14bd05e8d14a674afe6c8": {
+    "file": "media/gentlereminder.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/gentlereminder.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "7b0ca6d7aa671803570bf1305bb38c80916b780860a3d2f3830bb383d4bd70c4": {
+    "file": "media/happy.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/happy.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "ac2b69e13a982154a99304bcac06cb3a3445d2425cb962e2e634de13461c515b": {
+    "file": "media/happyreturn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/happyreturn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "57f7323067c2177584aa47b16f48c5127b516b4f879c7cfa6cdaf0dea3c129f4": {
+    "file": "media/idle.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/idle.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "8acb1a336ddd31a851b6e20a07d32d31b86b8506eb4bb99bb0710c5a84935c17": {
+    "file": "media/idlesway.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/idlesway.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "a044ff1f120e01bc86a110b6e8aa23d285a7f2a2299d15dc347dd72109326f43": {
+    "file": "media/lanterninvite.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/lanterninvite.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "89ae9fb08e3839ed43a73fce0e31d2730993160eaa9748b48ca7980c784da0c0": {
+    "file": "media/lanterninvitereturn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/lanterninvitereturn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "ae08f0a70ff1e57c8af6cdc34eac194d8d9fc72cdfbb1bd8e3a63bb992006c9a": {
+    "file": "media/lookaround.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/lookaround.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "45655ac3644c2222738efec340bfa00510710a25a45dc55216f7269c8a1ef39b": {
+    "file": "media/lookaroundreturn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/lookaroundreturn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "a3fcd07945eff451ff081a0706e834a2d818b5ac616c11c06690df3f71792864": {
+    "file": "media/mirroradmire.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/mirroradmire.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "1760c1e00a36714e6880d17f5ae29d65d3cf3803c77ccd808926b83a521e8f34": {
+    "file": "media/poserelax.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/poserelax.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "105f277241d3b3b31c965fa7f2e072c396421fa8c9cec65c54df713e9aa7071d": {
+    "file": "media/proudarms.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/proudarms.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "118ddcb672a3430e8158a0f046481065ad6cdd6063b1ffaf54104e459a49820a": {
+    "file": "media/proudarmsreturn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/proudarmsreturn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "3da92d32626f6e8384a44cfc61d7e54412512e936c4e9798bb339d4a56c139b5": {
+    "file": "media/response.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/response.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "bec7908250e408ec8fed00c15ee462e515c9320429a53d079beadea73abc123b": {
+    "file": "media/scrollcatch.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/scrollcatch.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "a2963d82761cb1563580d1e9e054c9aac12548ee3a4e45317d4ad786e65162ee": {
+    "file": "media/skirtbeat.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/skirtbeat.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "3e93eef844d9a0a38dd0726da1f773783fcbac9d643f732a2f32c5bd7644ebaf": {
+    "file": "media/sleeping.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/sleeping.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "af5d29b567cb7cce3a37a712e963c1009ada7247799124d4b913e5b19bef45a3": {
+    "file": "media/sleeveside.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/sleeveside.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "a0cc8e575c7e771428c8b3950f8bbb7dc7bbb2537480813fc209594498f4384d": {
+    "file": "media/stargift.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/stargift.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "20708cd7f01603a04f0e803c950e7b50a41184750791a80385c4013ac84a04c3": {
+    "file": "media/stretching.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/stretching.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "3b58af7b14d1ca86c8a531dfd1b634038d2cc840a84f7668765d1ac3d4465ab3": {
+    "file": "media/stretchingreturn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/stretchingreturn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "9c63c1dfa374f2b9ce4fd3ff568eeedfc69b848443e7b9fac45084dcef929471": {
+    "file": "media/tea.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/tea.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "149350e13503be066de2b8f14c4930b8ec5e84dac41120ea61f5c3d14dd6fe67": {
+    "file": "media/thinking.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/thinking.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "5ac31f24aa80208a681163e87acc84cbeb7fdafbf7e00b16f8601c7d58a5e6e0": {
+    "file": "media/thinkingreturn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/thinkingreturn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "8a42dec09ec5679026b9fa17475b6e01b7c5b204bdac525ed994e0412b41441e": {
+    "file": "media/tickledodge.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/tickledodge.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "eeb579aa7dfcdf903ce6597e5ff8b092209026e027cec2d9ca5f6bf20097d0fa": {
+    "file": "media/turnfront.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/turnfront.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "1ec44cb40d7f4faa2f527f18e52442e3ea53c8a2fc741cd91a8e6699ab513ff1": {
+    "file": "media/turnside.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/turnside.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "ac2831788c1b721ee058f21f62f65ecbd979acdf620edfe60e1f3d4b652bbbe8": {
+    "file": "media/walking.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/walking.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "aa754ca4b0bd23ddf853d917caf2416d5d9fbfb652c21fa98d42526b1422eb39": {
+    "file": "media/wave.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/wave.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "d0b884c8eb590224bc35e796d7e76e9f26ca6a13758aded6e32593714ca87596": {
+    "file": "media/wavereturn.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/wavereturn.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
+  },
+  "a42c2afa2dc4e120b75e0b865044f0aa53e89edb4335f95bb87f0db0dc29f323": {
+    "file": "media/weightshift.webm",
+    "source": "本项目基于 ZipZipPipe《AI娘化》GPT 白龙娘设定以 AI 视频管线非商业衍生生成的动作素材 (media/weightshift.webm)",
+    "license": "CC BY-NC-SA 4.0; noncommercial distribution with attribution",
+    "evidence": "https://www.pixiv.net/artworks/148186519 | https://space.bilibili.com/4168597",
+    "redistributable": true,
+    "requiredNotice": {
+      "path": "ANIMATION-LICENSE.md",
+      "sha256": "f156d62aa1d7d82fe2a47a21b40a4df05f2b55a0eab8cde5280b1d21452fb5c9"
+    }
   }
 }

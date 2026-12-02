@@ -1,7 +1,7 @@
 {
-  "version": "1.2.3-release-notice.8",
+  "version": "1.2.3-release-notice.9",
   "base": "dsh-pet@0.3.7",
-  "previousRef": "v1.0.11",
+  "previousRef": "v1.0.12",
   "files": [
     {
       "source": "app/launcher.mjs",
@@ -124,8 +124,8 @@
     {
       "source": "app/electron-helper/package.json",
       "target": "node_modules/dsh-pet/runtime/electron-helper/package.json",
-      "sha256": "f233b18c0cc13a2efeb1a1eac0aea1eaaa2b52688d49b5918c747ca062388c37",
-      "previousSha256": "4aaa3bbebd2af92a66013cb84ca22b637d132c3e3d168fe6616dd12f52cba138"
+      "sha256": "592efec67d7c8c475d3811e840fd9586d62d5d2219c20b0240283c1881638f3d",
+      "previousSha256": "f233b18c0cc13a2efeb1a1eac0aea1eaaa2b52688d49b5918c747ca062388c37"
     },
     {
       "source": "app/electron-helper/pet-appearance-store.js",
@@ -173,7 +173,7 @@
       "source": "app/electron-helper/pet-size-main.js",
       "target": "node_modules/dsh-pet/runtime/electron-helper/pet-size-main.js",
       "sha256": "bf22e2f51a9a62054d46eced32aaf051bccf82acd043bed9dd236c985a047e1b",
-      "previousSha256": "cede584ee86e4fbd4e39c77fe301589e996b26a5a16427971894f8bf858cfee8"
+      "previousSha256": "bf22e2f51a9a62054d46eced32aaf051bccf82acd043bed9dd236c985a047e1b"
     },
     {
       "source": "app/electron-helper/pet-size-preload.js",
@@ -245,7 +245,7 @@
       "source": "app/electron-helper/renderer.js",
       "target": "node_modules/dsh-pet/runtime/electron-helper/renderer.js",
       "sha256": "65ffd50dd64b97b401aca02ec97ffd35e5d8b88c034041f5233f5629f42ae5a0",
-      "previousSha256": "e5bab8686903c948cb934ca69a0bf8ef67e5b4d5a540d4891bec091bec8d5bed"
+      "previousSha256": "65ffd50dd64b97b401aca02ec97ffd35e5d8b88c034041f5233f5629f42ae5a0"
     },
     {
       "source": "app/electron-helper/shared-core.js",
@@ -257,7 +257,7 @@
       "source": "app/electron-helper/simple-chat-main.js",
       "target": "node_modules/dsh-pet/runtime/electron-helper/simple-chat-main.js",
       "sha256": "73b2e73b71c0c5e5de5911c62f0dc190cc95291fd6b54daa2f1fe69b83208035",
-      "previousSha256": "2bfdc19e0b6494ee703c56db39c929850b82adf11932fd39892bc1d610d97ca0"
+      "previousSha256": "73b2e73b71c0c5e5de5911c62f0dc190cc95291fd6b54daa2f1fe69b83208035"
     },
     {
       "source": "app/electron-helper/simple-chat-preload.js",

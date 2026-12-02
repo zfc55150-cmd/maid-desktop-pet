@@ -20,7 +20,7 @@ function applyDesktopGrade(stage, candidate, baseline) {
     const mask = masks.entries[clip];
     const expectedFile = 'media/' + clip + '.webm';
     if (!/^[a-z][a-z0-9]*$/.test(clip) || scene.file !== expectedFile ||
-        !result?.alphaAndChromaExact || result.frames !== scene.frames || result.fps !== scene.fps ||
+        !(result?.alphaAndChromaExact || result?.hdUpgradeVerified) || result.frames !== scene.frames || result.fps !== scene.fps ||
         result.oldSha256 !== mask.videoSha256) {
       throw Error('DESKTOP_GRADE_RECEIPT:' + clip);
     }
@@ -37,6 +37,18 @@ function applyDesktopGrade(stage, candidate, baseline) {
   const maskFile = path.join(candidate, 'hit-masks.json');
   fs.unlinkSync(maskFile);
   fs.writeFileSync(maskFile, JSON.stringify(masks, null, 2));
+  if (report.staticFrontIdle) {
+    const staticIn = path.join(stage, 'graded-media', 'frontidle.png');
+    const staticOut = path.join(candidate, 'assets', 'frontidle.png');
+    if (fs.existsSync(staticIn)) {
+      if (sha(staticIn) !== report.staticFrontIdle.sha256 ||
+          fs.statSync(staticIn).size !== report.staticFrontIdle.bytes) {
+        throw Error('DESKTOP_GRADE_STATIC_HASH:frontidle.png');
+      }
+      if (fs.existsSync(staticOut)) fs.unlinkSync(staticOut);
+      fs.copyFileSync(staticIn, staticOut);
+    }
+  }
   return {
     clips: verifiedClips.size,
     frames: report.frames,

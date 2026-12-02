@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import os
 from pathlib import Path
 import struct
 import subprocess
@@ -18,7 +19,8 @@ DS_BASE_ZIP = ROOT / "work" / "release-v1.0.11" / "DeepSeekActionPet-v1.0.11-win
 
 
 def _resolve_ffmpeg() -> str:
-    studio_ffmpeg = Path(r"c:\Users\33750\.gemini\antigravity\scratch\DesktopPetStudio\tools\ffmpeg.exe")
+    studio_root = Path(os.environ.get("DESKTOP_PET_STUDIO_ROOT", Path.home() / ".gemini/antigravity/scratch/DesktopPetStudio"))
+    studio_ffmpeg = studio_root / "tools" / "ffmpeg.exe"
     if studio_ffmpeg.is_file():
         return str(studio_ffmpeg)
     import imageio_ffmpeg

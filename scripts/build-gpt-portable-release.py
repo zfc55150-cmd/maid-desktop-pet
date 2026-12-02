@@ -53,7 +53,7 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def build_gpt_portable_release(base_zip: Path, new_version: str, new_tag: str, output_dir: Path, force: bool = False) -> Path:
+def build_gpt_portable_release(base_zip: Path, new_version: str, new_tag: str, output_dir: Path, force: bool = False, media_source: Path | None = None) -> Path:
     if not re.fullmatch(r"\d+\.\d+\.\d+-electron(?:\.\d+)?", new_version):
         raise ValueError(f"Invalid GPT-Niang version format: {new_version}")
     if not re.fullmatch(r"v\d+\.\d+\.\d+", new_tag):
@@ -88,6 +88,19 @@ def build_gpt_portable_release(base_zip: Path, new_version: str, new_tag: str, o
         shutil.copytree(PRODUCT_ELEC / "app", unpacked / "app")
         for svc in ["control.mjs", "release-notice.cjs", "update.mjs"]:
             shutil.copy2(PRODUCT_ELEC / "services" / svc, unpacked / "runtime" / svc)
+
+        if media_source is not None:
+            src_media_dir = media_source / "media"
+            webms = sorted(src_media_dir.glob("*.webm"))
+            if len(webms) != 59:
+                raise RuntimeError(f"Expected 59 .webm clips in {src_media_dir}, got {len(webms)}")
+            print(f"2b. Overlaying {len(webms)} HD media clips from {media_source}...")
+            for wf in webms:
+                shutil.copy2(wf, unpacked / "media" / wf.name)
+            shutil.copy2(media_source / "hit-masks.json", unpacked / "hit-masks.json")
+            front_png = media_source / "assets" / "frontidle.png"
+            if front_png.is_file():
+                shutil.copy2(front_png, unpacked / "assets" / "frontidle.png")
 
         print("3. Installing silent launchers and redistributable public assets...")
         shutil.copy2(PORTABLE_TEMPLATES / "bootstrap.cjs", unpacked / "portable" / "bootstrap.cjs")
@@ -227,9 +240,10 @@ def main() -> None:
     parser.add_argument("--version", required=True, help="Target GPT-Niang version (e.g. 0.8.45-electron)")
     parser.add_argument("--tag", required=True, help="Release tag (e.g. v1.0.12)")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--media-source", type=Path, default=None, help="Optional installed/staged version dir to sync 59 media/*.webm, hit-masks.json, and assets/frontidle.png")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
-    build_gpt_portable_release(args.base, args.version, args.tag, args.out, force=args.force)
+    build_gpt_portable_release(args.base, args.version, args.tag, args.out, force=args.force, media_source=args.media_source)
 
 
 if __name__ == "__main__":
