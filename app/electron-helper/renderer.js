@@ -93,11 +93,13 @@ async function boot() {
 function injectAssets() {
   const style = document.createElement('style');
   style.textContent =
-    '@font-face{font-family:"ShangshouSoftCandy";src:url("' +
+    '@font-face{font-family:"ShangshouSoftCandy";src:local("SSRuanTangTi"),local("上首软糖体"),url("' +
     BASE +
     '/font/' +
     encodeURIComponent('上首软糖体') +
-    '.ttf") format("truetype");font-display:swap;font-weight:400}' +
+    '.ttf") format("truetype"),url("' +
+    BASE +
+    '/font/xiaolai-regular.ttf") format("truetype");font-display:swap;font-weight:400}' +
     '.pet-hit{cursor:url("' +
     BASE +
     '/pic/cursor-grab.png") 16 16, grab}' +

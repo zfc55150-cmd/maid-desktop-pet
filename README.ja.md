@@ -2,7 +2,7 @@
 
 # 🚀 3ステップでかんたん導入＆起動ガイド（ポータブル版）
 
-**ポータブル版（ZIP）**は [GitHub Release v1.0.11](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.11) からダウンロードできます。Electron と Node.js を同梱しているため、事前の開発環境構築やインストール作業は不要です。
+**ポータブル版（ZIP）**は [GitHub Release v1.0.12](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.12) からダウンロードできます。Electron と Node.js を同梱しているため、事前の開発環境構築やインストール作業は不要です。
 
 両マスコットは**日本語／簡体字中国語の自動判定＆手動切り替え**に対応しており、Windows のシステム言語に合わせて初回から自然な日本語 UI で動作します。また、各パッケージはフォルダ内の `state\` にデータを完全隔離しており、既存環境や2体同時起動でも干渉しません。
 
@@ -12,8 +12,8 @@
 
 | マスコット | 特徴・主な機能 |
 |---|---|
-| **GPT娘**<br>*(ChatGPT ツンデレドラゴン娘 / `0.8.44-electron`)* | 独立 Electron 透過キャンバスによる滑らかな立ち絵・**59種類（10,948フレーム）**のアニメーション。Codex 連携＆プラン残量（利用枠）モニター、ドラッグ時の傾き演出・慣性飛行、クリック時のセリフ／残量カード、カスタム画像インポート、セーフモード・クラッシュ自動復旧に対応。 |
-| **DeepSeek娘**<br>*(シロナガスクジラメイド / `DeepSeekActionPet`)* | DeepSeek API を利用した AI チャット＆自動長期記憶を備えたデスクトップマスコット。**106種類**の透過アニメーション、ドラッグ＆投げ物理演出、単一インスタンス起動保護、DPI 動的追従、GitHub 新バージョン軽量通知に対応。 |
+| **GPT娘**<br>*(ChatGPT ツンデレドラゴン娘 / `0.8.45-electron`)* | 独立 Electron 透過キャンバスによる滑らかな立ち絵・**59種類（10,948フレーム）**のアニメーション。黒窓なしの VBS サイレント起動、キャラクターアイコン付き `.lnk` 自動生成＆デスクトップショートカット作成、小頼手書きフォント（SIL OFL 1.1）＆ネイティブ `32×32` ピクセルカーソル、Codex 連携＆残量モニター、クリック／ドラッグ演出、セーフモード・クラッシュ自動復旧に対応。 |
+| **DeepSeek娘**<br>*(シロナガスクジラメイド / `DeepSeekActionPet`)* | DeepSeek API を利用した AI チャット＆自動長期記憶を備えたデスクトップマスコット。**106種類**の透過アニメーション、VBS サイレント起動、キャラクターアイコン付き `.lnk`＆ウィンドウアイコン、小頼フォント、ドラッグ＆投げ物理演出、単一インスタンス起動保護、DPI 動的追従、GitHub 新バージョン軽量通知に対応。 |
 
 ---
 
@@ -26,14 +26,14 @@
 
 ## ステップ 1：ダウンロード / Download
 
-[Release v1.0.11 → Assets](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.11) を開き、利用したいマスコットの ZIP をダウンロードします（両方ダウンロードして同時に動かすことも可能です）：
+[Release v1.0.12 → Assets](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.12) を開き、利用したいマスコットの ZIP をダウンロードします（両方ダウンロードして同時に動かすことも可能です）：
 
 | ファイル名 | マスコット | サイズ | 主な内容 |
 |---|---|---|---|
-| [GPTNiang-v0.8.44-electron-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.11/GPTNiang-v0.8.44-electron-win-x64.zip) | **GPT娘** | 424.7 MiB | `0.8.44-electron`：日中バイリンガル自動切替、59種のアニメ（10,948フレーム）、正面待機4モーションの口消失修復・Linux ウィンドウハンドルクラッシュ修正・ポータブル版半身フォールバック改善 |
-| [DeepSeekActionPet-v1.0.11-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.11/DeepSeekActionPet-v1.0.11-win-x64.zip) | **DeepSeek娘** | 229.2 MiB | 日中バイリンガル自動切替（日本語メイド人格＆長期記憶）、106種の透過アニメ、`v1.0.11` ベースライン＆更新通知同期 |
+| [GPTNiang-v0.8.45-electron-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.12/GPTNiang-v0.8.45-electron-win-x64.zip) | **GPT娘** | 439.1 MiB | `0.8.45-electron`：日中バイリンガル自動切替、59種のアニメ（10,948フレーム）、黒窓なし VBS サイレント起動・キャラアイコン `.lnk`・ウィンドウアイコン・小頼フォント（SIL OFL 1.1）・`32×32` ピクセルカーソル・初期設定最適化・`codexPath` 残量自動更新修正 |
+| [DeepSeekActionPet-v1.0.12-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.12/DeepSeekActionPet-v1.0.12-win-x64.zip) | **DeepSeek娘** | 243.6 MiB | 日中バイリンガル自動切替（日本語メイド人格＆長期記憶）、106種の透過アニメ、VBS サイレント起動・キャラアイコン `.lnk`・設定ウィンドウアイコン・小頼フォント・`32×32` ピクセルカーソル |
 
-> 💡 ダウンロード後は、同じリリースページにある `SHA256SUMS.txt` と比較してファイルが破損・改ざんされていないか確認できます（PowerShell 例：`Get-FileHash .\GPTNiang-v0.8.44-electron-win-x64.zip -Algorithm SHA256`）。
+> 💡 ダウンロード後は、同じリリースページにある `SHA256SUMS.txt` と比較してファイルが破損・改ざんされていないか確認できます（PowerShell 例：`Get-FileHash .\GPTNiang-v0.8.45-electron-win-x64.zip -Algorithm SHA256`）。
 
 ---
 
@@ -80,7 +80,7 @@
 
 ## 🔍 整合性セルフチェック / Integrity self-check
 
-GPT娘ポータブル版には、パッケージ内の **SHA-256 保護対象マニフェストファイル 285件**（`package-manifest.json` 登録数。ZIP 全体では起動用 `.cmd` や説明書などポータブル外装 9 件を含む計 294 ファイル）と **動画クリップ 59本** の破損・改ざんを検査する公式セルフチェックツールが同梱されています。コマンドプロンプトで解凍先フォルダへ移動して実行してください：
+GPT娘ポータブル版には、パッケージ内の **SHA-256 保護対象マニフェストファイル 292件**（`package-manifest.json` 登録数。ZIP 全体では起動用 `.cmd` / `.vbs` や説明書などポータブル外装 15 件を含む計 307 ファイル）と **動画クリップ 59本** の破損・改ざんを検査する公式セルフチェックツールが同梱されています。コマンドプロンプトで解凍先フォルダへ移動して実行してください：
 
 ```bat
 cd /d "D:\Pets\GPTNiang"
@@ -88,7 +88,7 @@ node\node.exe app\package-doctor.cjs "%CD%"
 ```
 
 正常時の出力例：
-`{"ok":true,"version":"0.8.44-electron","releaseTag":"v1.0.11","files":285,"clips":59,"frames":10948,...}`
+`{"ok":true,"version":"0.8.45-electron","releaseTag":"v1.0.12","files":292,"clips":59,"frames":10948,...}`
 
 ---
 

@@ -133,6 +133,24 @@ def build_formal_release(base_zip: Path, base_sha256: str, tag: str, output_dir:
 
     changes["portable/first-run.cjs"] = (ROOT / "integrations/deepseek-portable/first-run.cjs").read_bytes()
     changes["portable/stop.ps1"] = (ROOT / "integrations/deepseek-portable/stop.ps1").read_bytes()
+    changes["portable/create-shortcuts.vbs"] = (ROOT / "integrations/deepseek-portable/create-shortcuts.vbs").read_bytes()
+    changes["start.vbs"] = (ROOT / "integrations/deepseek-portable/start.vbs").read_bytes()
+    changes["stop.vbs"] = (ROOT / "integrations/deepseek-portable/stop.vbs").read_bytes()
+    start_cmd = (ROOT / "integrations/deepseek-portable/Start-DeepSeek-Niang.cmd").read_bytes()
+    stop_cmd = (ROOT / "integrations/deepseek-portable/Stop-DeepSeek-Niang.cmd").read_bytes()
+    shortcut_cmd = (ROOT / "integrations/deepseek-portable/Create-Desktop-Shortcut.cmd").read_bytes()
+    changes["Start-DeepSeek-Niang.cmd"] = start_cmd
+    changes["启动DeepSeek娘 (Start DeepSeek-Niang).cmd"] = start_cmd
+    changes["Stop-DeepSeek-Niang.cmd"] = stop_cmd
+    changes["停止DeepSeek娘 (Stop DeepSeek-Niang).cmd"] = stop_cmd
+    changes["Create-Desktop-Shortcut.cmd"] = shortcut_cmd
+    changes["创建桌面快捷方式 (Create Desktop Shortcut).cmd"] = shortcut_cmd
+    changes["icons/deepseek-start.ico"] = (ROOT / "assets/portable-public/icons/deepseek-start.ico").read_bytes()
+    changes["icons/deepseek-stop.ico"] = (ROOT / "assets/portable-public/icons/deepseek-stop.ico").read_bytes()
+    changes["FONT-LICENSE.txt"] = (ROOT / "assets/portable-public/FONT-LICENSE.txt").read_bytes()
+    changes["node_modules/dsh-pet/assets/fonts/xiaolai-regular.ttf"] = (ROOT / "assets/portable-public/Xiaolai-Regular.ttf").read_bytes()
+    changes["node_modules/dsh-pet/assets/pic/cursor-grab.png"] = (ROOT / "assets/portable-public/cursor-grab.png").read_bytes()
+    changes["node_modules/dsh-pet/assets/pic/cursor-grabbing.png"] = (ROOT / "assets/portable-public/cursor-grabbing.png").read_bytes()
     changes[HELPER + "release-tag.json"] = (json.dumps({"tag": tag, "maintenanceVersion": deployment["version"]}) + "\n").encode("utf-8")
 
     with zipfile.ZipFile(base_zip) as source:

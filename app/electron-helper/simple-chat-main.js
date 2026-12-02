@@ -1,3 +1,4 @@
+const fs = require('node:fs');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {ChatService} = require('./simple-chat-service');
@@ -78,7 +79,8 @@ module.exports = function installSimpleChat(electron, petWindows, options={}) {
  bind('warmup',s=>s.state().voiceEnabled?speech.warmup():({ready:false,muted:true}));
  bind('openSettings',()=>{
   if(settingsWindow&&!settingsWindow.isDestroyed()){settingsWindow.setTitle(msg('settingsTitle'));settingsWindow.show();settingsWindow.focus();return true;}
-  settingsWindow=new BrowserWindow({title:msg('settingsTitle'),width:600,height:780,minWidth:480,minHeight:500,resizable:true,autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'pet-settings-preload.js'),nodeIntegration:false,contextIsolation:true,sandbox:true}});
+  const icon=['icons/deepseek-start.ico','icons/pet-start-v1.ico'].map(rel=>path.resolve(__dirname,'../../../../',rel)).find(f=>fs.existsSync(f));
+  settingsWindow=new BrowserWindow({title:msg('settingsTitle'),...(icon?{icon}:{}),width:600,height:780,minWidth:480,minHeight:500,resizable:true,autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'pet-settings-preload.js'),nodeIntegration:false,contextIsolation:true,sandbox:true}});
   settingsWindow.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   settingsWindow.webContents.on('will-navigate',e=>e.preventDefault());
   service?.setMemoryPaused?.(true);

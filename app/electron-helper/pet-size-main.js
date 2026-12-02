@@ -1,4 +1,4 @@
-const path=require('node:path'),{pathToFileURL}=require('node:url');
+const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
 const {AppearanceStore}=require('./pet-appearance-store');
 const SIZE_MAIN_MESSAGES={
  'zh-CN':{
@@ -44,7 +44,8 @@ module.exports=function installPetSize(electron,petWindows,options={}){
  });
  bind('open',()=>{
   if(window&&!window.isDestroyed()){window.setTitle(msg('windowTitle'));window.show();window.focus();return true;}
-  window=new BrowserWindow({title:msg('windowTitle'),width:400,height:410,useContentSize:true,resizable:false,autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'pet-size-preload.js'),nodeIntegration:false,contextIsolation:true,sandbox:true}});
+  const icon=['icons/deepseek-start.ico','icons/pet-start-v1.ico'].map(rel=>path.resolve(__dirname,'../../../../',rel)).find(f=>fs.existsSync(f));
+  window=new BrowserWindow({title:msg('windowTitle'),...(icon?{icon}:{}),width:400,height:410,useContentSize:true,resizable:false,autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'pet-size-preload.js'),nodeIntegration:false,contextIsolation:true,sandbox:true}});
   window.webContents.setWindowOpenHandler(()=>({action:'deny'}));window.webContents.on('will-navigate',e=>e.preventDefault());window.on('closed',()=>window=null);window.loadURL(pageURL);return true;
  });
  bind('state',()=>({...store.state(),language:lang()}));

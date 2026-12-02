@@ -90,6 +90,27 @@ class PortableReleaseBuilderTests(unittest.TestCase):
             self.assertIn(prefix + release_builder.HELPER + "release-notice.js", names)
             tag_meta = json.loads(zf.read(prefix + release_builder.HELPER + "release-tag.json"))
             self.assertEqual(tag_meta["tag"], "v1.0.7")
+            for expected_rel in (
+                "start.vbs",
+                "stop.vbs",
+                "Start-DeepSeek-Niang.cmd",
+                "启动DeepSeek娘 (Start DeepSeek-Niang).cmd",
+                "Stop-DeepSeek-Niang.cmd",
+                "停止DeepSeek娘 (Stop DeepSeek-Niang).cmd",
+                "Create-Desktop-Shortcut.cmd",
+                "创建桌面快捷方式 (Create Desktop Shortcut).cmd",
+                "portable/create-shortcuts.vbs",
+                "icons/deepseek-start.ico",
+                "icons/deepseek-stop.ico",
+                "FONT-LICENSE.txt",
+                "node_modules/dsh-pet/assets/fonts/xiaolai-regular.ttf",
+                "node_modules/dsh-pet/assets/pic/cursor-grab.png",
+                "node_modules/dsh-pet/assets/pic/cursor-grabbing.png",
+            ):
+                self.assertIn(prefix + expected_rel, names)
+            start_cmd_text = zf.read(prefix + "Start-DeepSeek-Niang.cmd").decode("utf-8")
+            self.assertIn("wscript.exe", start_cmd_text)
+            self.assertNotIn("timeout /t 3", start_cmd_text)
 
     def test_excludes_case_variant_restricted_asset(self):
         stem = "DeepSeekActionPet-v1.0.5-win-x64"

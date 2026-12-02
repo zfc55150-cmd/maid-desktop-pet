@@ -7,28 +7,28 @@
 > 💡 **詳しい日本語マニュアル・FAQ・ライセンス説明は 👉 [README.ja.md（日本語ガイド）](README.ja.md) をご覧ください。**
 > 両マスコットは **日本語 / 簡体字中国語の自動判定＆手動切り替え** に対応しており、日本語版 Windows 環境では初回起動時から自動的に **日本語 UI・日本語セリフ** で動作します（右クリック「設定」からいつでも言語を切り替え可能）。
 
-1. **ステップ 1：ダウンロード** — [Release v1.0.11 → Assets](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.11) から ZIP をダウンロード（Electron・Node.js 同梱、インストール不要）：
-   - 🐉 **GPT娘（ツンデレ竜娘）**：[GPTNiang-v0.8.44-electron-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.11/GPTNiang-v0.8.44-electron-win-x64.zip)（59種のアニメ、クリック反応＆日本語セリフ、Codex 残量パネル）
-   - 🐋 **DeepSeek娘（クジラメイド）**：[DeepSeekActionPet-v1.0.11-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.11/DeepSeekActionPet-v1.0.11-win-x64.zip)（106種のアニメ、日本語 AI チャット＆自動長期記憶）
+1. **ステップ 1：ダウンロード** — [Release v1.0.12 → Assets](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.12) から ZIP をダウンロード（Electron・Node.js 同梱、インストール不要）：
+   - 🐉 **GPT娘（ツンデレ竜娘）**：[GPTNiang-v0.8.45-electron-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.12/GPTNiang-v0.8.45-electron-win-x64.zip)（59種のアニメ、クリック反応＆日本語セリフ、Codex 残量パネル）
+   - 🐋 **DeepSeek娘（クジラメイド）**：[DeepSeekActionPet-v1.0.12-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.12/DeepSeekActionPet-v1.0.12-win-x64.zip)（106種のアニメ、日本語 AI チャット＆自動長期記憶）
 2. **ステップ 2：すべて解凍（展開）** — `C:\Program Files` 以外の**書き込み権限がある任意のフォルダ**（例：`D:\Pets\GPTNiang` やデスクトップ）に **すべて展開** してください（ZIP 内で直接実行しないでください）。
-3. **ステップ 3：起動・停止（文字化け防止の英数字 `.cmd` 推奨）**：
-   - **GPT娘**：起動 `Start-GPT-Niang.cmd` ／ 停止 `Stop-GPT-Niang.cmd`
-   - **DeepSeek娘**：起動 `Start-DeepSeek-Niang.cmd` ／ 停止 `Stop-DeepSeek-Niang.cmd`
+3. **ステップ 3：起動・停止（サイレント VBS ランチャー対応・英数字 `.cmd` 推奨）**：
+   - **GPT娘**：起動 `Start-GPT-Niang.cmd` ／ 停止 `Stop-GPT-Niang.cmd`（初回起動時に可愛いアイコン付き `.lnk` をフォルダ内へ自動生成、`Create-Desktop-Shortcut.cmd` でデスクトップショートカット作成可）
+   - **DeepSeek娘**：起動 `Start-DeepSeek-Niang.cmd` ／ 停止 `Stop-DeepSeek-Niang.cmd`（アイコン付き `.lnk` 自動生成＆デスクトップショートカット作成対応）
 
 ---
 
 # 🚀 新手 3 步快速下载与启动指南 / Quick start (3 steps)
 
-**便携版**可在 [Release v1.0.11](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.11) 下载，包内自带 Electron 与 Node.js。两款桌宠现已支持**中/日双语自动识别与切换**（自动适配系统语言，亦可随时在设置面板手动切换并保存）。两款包内的角色与动画素材均仅限非商业署名分享（`CC BY-NC-SA 4.0`，详见各包根目录 `ANIMATION-LICENSE.md`），且已完成包内 `state/` 隔离与双副本独立停止修复。详见[素材补证与双宠同步记录](docs/GPT娘素材补证与双宠同步-20261117.md)。
+**便携版**可在 [Release v1.0.12](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.12) 下载，包内自带 Electron 与 Node.js。两款桌宠现已支持**中/日双语自动识别与切换**（自动适配系统语言，亦可随时在设置面板手动切换并保存）、**无黑框 VBS 静默启停**、**自动生成角色图标快捷方式（及一键桌面快捷方式）**、**开源小赖手写字体（并优先自动识别本地软糖体）**与**原生 `32×32` 像素小手光标**。两款包内的角色与动画素材均仅限非商业署名分享（`CC BY-NC-SA 4.0`，详见各包根目录 `ANIMATION-LICENSE.md`；小赖字体遵循 `SIL OFL 1.1`，详见 `FONT-LICENSE.txt`），且已完成包内 `state/` 隔离与双副本独立停止修复。详见[素材补证与双宠同步记录](docs/GPT娘素材补证与双宠同步-20261117.md)。
 
 ## 第 1 步：下载 / Download
 
-打开 [Release v1.0.11 → Assets](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.11)，选择需要的桌宠：
+打开 [Release v1.0.12 → Assets](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.12)，选择需要的桌宠：
 
 | 附件 | 桌宠 | 大小 | 内容 |
 |---|---|---|---|
-| [GPTNiang-v0.8.44-electron-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.11/GPTNiang-v0.8.44-electron-win-x64.zip) | **GPT娘** | 424.7 MiB | `0.8.44-electron`：中/日双语自动切换、59 段动画、10,948 帧，修复 4 条正面待机微动作偶发嘴巴消失、跨平台窗口句柄越界闪退与便携半身兜底/拖拽看门狗竞态 |
-| [DeepSeekActionPet-v1.0.11-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.11/DeepSeekActionPet-v1.0.11-win-x64.zip) | **DeepSeek娘** | 229.2 MiB | 中/日双语自动切换（含日语女仆人设与长期记忆）、106 段透明动画，同步 `v1.0.11` 发布基线与更新提醒 |
+| [GPTNiang-v0.8.45-electron-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.12/GPTNiang-v0.8.45-electron-win-x64.zip) | **GPT娘** | 439.1 MiB | `0.8.45-electron`：中/日双语自动切换、59 段动画（10,948 帧）、无黑框 VBS 静默启停、角色图标 `.lnk` 与窗口图标、小赖字体 + 系统软糖体自动识别、`32×32` 像素小手光标与 Q 弹音效、默认置顶/炫彩本地同步配置及 `codexPath` 额度自动刷新 |
+| [DeepSeekActionPet-v1.0.12-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.12/DeepSeekActionPet-v1.0.12-win-x64.zip) | **DeepSeek娘** | 243.6 MiB | 中/日双语自动切换（含日语女仆人设与长期记忆）、106 段透明动画、无黑框 VBS 静默启停、角色图标 `.lnk` 与设置窗口图标、小赖字体 + 系统软糖体自动识别及 `32×32` 像素小手光标 |
 
 两个包可同时下载运行；下载后可用同页 `SHA256SUMS.txt` 校验文件完整性。
 
@@ -51,11 +51,11 @@
 
 每个包内均附中/日双语 `PORTABLE-README.md`：完整使用说明、隔离机制、故障排查与隐私声明。
 
-维护入口：[仓库同步、推送前检查与便携版发布](docs/仓库同步与便携版发布.md)。当前正式版（v1.0.11）及后续版本双宠均带轻量版本提醒与中/日双语切换；若仍在使用早期 v1.0.1 DeepSeek 娘，需先手动替换为新版本便携包。
+维护入口：[仓库同步、推送前检查与便携版发布](docs/仓库同步与便携版发布.md)。当前正式版（v1.0.12）及后续版本双宠均带轻量版本提醒与中/日双语切换；若仍在使用早期 v1.0.1 DeepSeek 娘，需先手动替换为新版本便携包。
 
 ## 常见问题 / FAQ
 
-- **GPT娘首次启动做了什么？** 双击 `Start-GPT-Niang.cmd`（或中文别名启动脚本）后，启动器先运行便携包自带的 `portable\bootstrap.cjs`（便携包专属启动引导脚本，仅存在于发布的便携 ZIP 包内，不在源码仓库中），按解压位置动态生成 `product.json` / `installation.json`，并把初始配置（缩放 1.26、不跟随宿主窗口）写进 `state\`。不写注册表、不会创建开机自启、不改系统目录；Electron 用户数据也落在包内 `state\electron\profile`，与已安装版本完全隔离。
+- **GPT娘首次启动做了什么？** 双击 `Start-GPT-Niang.cmd`（或中文别名启动脚本 / 角色图标快捷方式 `启动 GPT娘.lnk`）后，静默启动器先运行便携包自带的 `portable\bootstrap.cjs`（按解压位置动态生成 `product.json` / `installation.json` 并补全 `codexPath`），同步在目录生成带角色图标的 `.lnk` 快捷方式，并把默认配置（缩放 `1.26`、始终置顶、炫彩气泡、不跟随宿主窗口）写进 `state\`。不写注册表、不会创建开机自启、不改系统目录；Electron 用户数据也落在包内 `state\electron\profile`，与已安装版本完全隔离。
 - **DeepSeek娘为什么没有语音？** 原语音子系统约 9.6 GB：Python 虚拟环境 5.2 GB 由 `pyvenv.cfg` 硬编码绝对路径、换机即失效，模型权重 4.3 GB 可重新下载。故核心包不含语音，桌宠本体功能不受影响；恢复步骤见包内 `PORTABLE-README.md`。
 - **会和已安装的正式版冲突吗？** 不会。当前正式版（自 v1.0.6 起）两款便携版的配置、运行状态、Electron 用户目录和进程停止逻辑均与解压目录绑定；同一台电脑也可同时运行多个便携副本互不干扰。
 - **便携版有哪些功能不可用？** GPT娘便携版支持本体动画、点击、拖拽、缩放、气泡语录、形象图库、设置面板与本地 Codex 连接/用量面板（需本机已安装 Codex）；不含应用商店兼容层，故上游安装型自动更新与开机自启已在包内主动关闭，仅保留本仓库（`zfc55150-cmd/maid-desktop-pet`）的轻量版本提醒（仅检查、气泡提醒一次并提供跳转下载页按钮）。
@@ -64,14 +64,14 @@
 
 ## 完整性自检 / Integrity self-check
 
-GPT娘包内附官方自检工具，可校验 **285 个受 SHA-256 保护的清单文件**（`package-manifest.json` 登记数；便携 ZIP 内另含 9 个启动脚本与说明等外层便携包装文件，共 294 个文件）与 **59 段视频哈希**：
+GPT娘包内附官方自检工具，可校验 **292 个受 SHA-256 保护的清单文件**（`package-manifest.json` 登记数；便携 ZIP 内另含 15 个启动脚本、VBS 包装器与说明等外层便携包装文件，共 307 个文件）与 **59 段视频哈希**：
 
 ```bat
 cd /d "你的解压目录"
 node\node.exe app\package-doctor.cjs "%CD%"
 ```
 
-期望输出：`{"ok":true,"version":"0.8.44-electron","releaseTag":"v1.0.11","files":285,"clips":59,"frames":10948,...}`
+期望输出：`{"ok":true,"version":"0.8.45-electron","releaseTag":"v1.0.12","files":292,"clips":59,"frames":10948,...}`
 
 ## 隐私保证 / Privacy guarantee
 
@@ -86,7 +86,9 @@ node\node.exe app\package-doctor.cjs "%CD%"
 
 # 📜 版本记录 / Version log
 
-2026-11-28 当前正式版（v1.0.11）：GPT 娘 **0.8.44-electron** + DeepSeek 娘 **1.2.3-release-notice.7**，修复 GPT 娘 4 条正面待机微动作（`cbrushfringe` / `chandsrest` / `csmallweightsettle` / `cnoticeuser`）在桌面端偶发嘴巴消失的问题（基于原始第 0 帧真实闭口迁移与桌面调色重出），修复 Linux/短句柄平台下 `readBigUInt64LE()` 越界导致的悬停闪退与 `stop.flag`/控制通道截断（新增 `readNativeWindowHandle`），并修复便携版半身切换兜底、图库列表缓存与无原生左键状态下的长按看门狗竞态（通过全部 285 项便携版冒烟测试）。[仓库同步与便携版发布](docs/仓库同步与便携版发布.md)。
+2026-12-02 当前正式版（v1.0.12）：GPT 娘 **0.8.45-electron** + DeepSeek 娘 **1.2.3-release-notice.8**，全面对齐便携版与本地运行体验——为双宠新增无黑框 VBS 静默启停与首次启动自动生成的角色图标 `.lnk` 快捷方式（含一键桌面快捷方式脚本、`16–256px` 多尺寸透明角色 `.ico` 与设置/调整大小窗口图标），引入开源 **SIL OFL 1.1 小赖字体**（前端自动优先识别本地已安装的上首软糖体）、原生 `32×32` 像素小手光标与原创 Q 弹音效，并修复 GPT 娘便携版 `bootstrap.cjs` 缺失 `codexPath` 导致的后台额度刷新失效问题，同时将首次启动默认设置同步为置顶、炫彩气泡等舒适配置。[仓库同步与便携版发布](docs/仓库同步与便携版发布.md)。
+
+2026-11-28 历史正式版（v1.0.11）：GPT 娘 **0.8.44-electron** + DeepSeek 娘 **1.2.3-release-notice.7**，修复 GPT 娘 4 条正面待机微动作（`cbrushfringe` / `chandsrest` / `csmallweightsettle` / `cnoticeuser`）在桌面端偶发嘴巴消失的问题（基于原始第 0 帧真实闭口迁移与桌面调色重出），修复 Linux/短句柄平台下 `readBigUInt64LE()` 越界导致的悬停闪退与 `stop.flag`/控制通道截断（新增 `readNativeWindowHandle`），并修复便携版半身切换兜底、图库列表缓存与无原生左键状态下的长按看门狗竞态（通过全部 285 项便携版冒烟测试）。[仓库同步与便携版发布](docs/仓库同步与便携版发布.md)。
 
 2026-11-28 历史正式版（v1.0.10）：GPT 娘 **0.8.43-electron** + DeepSeek 娘 **1.2.3-release-notice.6**，修复 GPT 娘重启后因上次普通用户退出残留 `supervisor-pause.json` 导致开机自启长期暂停的问题（仅保留安全模式崩溃保护跨重启暂停），并修复 DeepSeek 娘（`dsh-pet`）与 GPT 娘在 Windows 下因调用 macOS/Linux 专用的 `setVisibleOnAllWorkspaces` 及休眠/锁屏唤醒、显示切换后未重新声明 `setSkipTaskbar(true)` 导致任务栏出现多余 Electron 图标的问题。[仓库同步与便携版发布](docs/仓库同步与便携版发布.md)。
 
