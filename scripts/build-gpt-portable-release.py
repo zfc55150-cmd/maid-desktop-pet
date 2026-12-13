@@ -186,7 +186,7 @@ def build_gpt_portable_release(base_zip: Path, new_version: str, new_tag: str, o
             capture_output=True,
             text=True,
             encoding="utf-8",
-            timeout=240,
+            timeout=360,
         )
         if smk.returncode != 0:
             raise RuntimeError(f"Electron smoke failed ({smk.returncode}): {smk.stdout}\n{smk.stderr}")

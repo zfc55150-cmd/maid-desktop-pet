@@ -1,7 +1,7 @@
 {
-  "version": "1.2.3-release-notice.9",
+  "version": "1.2.3-release-notice.10",
   "base": "dsh-pet@0.3.7",
-  "previousRef": "v1.0.12",
+  "previousRef": "v1.0.13",
   "files": [
     {
       "source": "app/launcher.mjs",
@@ -124,8 +124,8 @@
     {
       "source": "app/electron-helper/package.json",
       "target": "node_modules/dsh-pet/runtime/electron-helper/package.json",
-      "sha256": "592efec67d7c8c475d3811e840fd9586d62d5d2219c20b0240283c1881638f3d",
-      "previousSha256": "f233b18c0cc13a2efeb1a1eac0aea1eaaa2b52688d49b5918c747ca062388c37"
+      "sha256": "e35728234353c1978b3bf1fcf5c4fd1ad6915e46aaa01eb723729803dbcf430f",
+      "previousSha256": "592efec67d7c8c475d3811e840fd9586d62d5d2219c20b0240283c1881638f3d"
     },
     {
       "source": "app/electron-helper/pet-appearance-store.js",

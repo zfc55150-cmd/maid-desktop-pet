@@ -2,7 +2,7 @@
 
 # 🚀 3ステップでかんたん導入＆起動ガイド（ポータブル版）
 
-**ポータブル版（ZIP）**は [GitHub Release v1.0.13](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.13) からダウンロードできます。Electron と Node.js を同梱しているため、事前の開発環境構築やインストール作業は不要です。
+**ポータブル版（ZIP）**は [GitHub Release v1.0.14](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.14) からダウンロードできます。Electron と Node.js を同梱しているため、事前の開発環境構築やインストール作業は不要です。
 
 両マスコットは**日本語／簡体字中国語の自動判定＆手動切り替え**に対応しており、Windows のシステム言語に合わせて初回から自然な日本語 UI で動作します。また、各パッケージはフォルダ内の `state\` にデータを完全隔離しており、既存環境や2体同時起動でも干渉しません。
 
@@ -12,7 +12,7 @@
 
 | マスコット | 特徴・主な機能 |
 |---|---|
-| **GPT娘**<br>*(ChatGPT ツンデレドラゴン娘 / `0.8.47-electron`)* | 独立 Electron 透過キャンバスによる **576×576 高精細立ち絵**・**59種類（10,948フレーム）**のアニメーション。黒窓なしの VBS サイレント起動、キャラクターアイコン付き `.lnk` 自動生成＆デスクトップショートカット作成、小頼手書きフォント（SIL OFL 1.1）＆ネイティブ `32×32` ピクセルカーソル、Codex 連携＆残量モニター、クリック／ドラッグ演出、セーフモード・クラッシュ自動復旧に対応。 |
+| **GPT娘**<br>*(ChatGPT ツンデレドラゴン娘 / `0.8.48-electron`)* | 独立 Electron 透過キャンバスによる **576×576 高精細立ち絵**・**59種類（10,948フレーム）**のアニメーション。P0 軽量化（定常 `getImageData` レス描画・適応型ループ・キャッシュ再利用）、OpenAI / DeepSeek / ローカル互換 AI 会話ウィンドウ＆自動長期記憶（時間帯・祝日コンテキスト対応）、VBS サイレント起動、キャラクターアイコン付き `.lnk`、小頼手書きフォント（SIL OFL 1.1）＆ネイティブ `32×32` ピクセルカーソル、Codex 残量モニターに対応。 |
 | **DeepSeek娘**<br>*(シロナガスクジラメイド / `DeepSeekActionPet`)* | DeepSeek API を利用した AI チャット＆自動長期記憶を備えたデスクトップマスコット。**106種類**の透過アニメーション、VBS サイレント起動、キャラクターアイコン付き `.lnk`＆ウィンドウアイコン、小頼フォント、ドラッグ＆投げ物理演出、単一インスタンス起動保護、DPI 動的追従、GitHub 新バージョン軽量通知に対応。 |
 
 ---
@@ -26,14 +26,14 @@
 
 ## ステップ 1：ダウンロード / Download
 
-[Release v1.0.13 → Assets](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.13) を開き、利用したいマスコットの ZIP をダウンロードします（両方ダウンロードして同時に動かすことも可能です）：
+[Release v1.0.14 → Assets](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/tag/v1.0.14) を開き、利用したいマスコットの ZIP をダウンロードします（両方ダウンロードして同時に動かすことも可能です）：
 
 | ファイル名 | マスコット | サイズ | 主な内容 |
 |---|---|---|---|
-| [GPTNiang-v0.8.47-electron-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.13/GPTNiang-v0.8.47-electron-win-x64.zip) | **GPT娘** | 332.9 MiB | `0.8.47-electron`：**576×576 高精細・透明感リマスター版**（`frame-guard.js` 動的ネイティブ描画・41種アニメを 782×1176 元素材から再生成・`v1.0.12` 比 **106.2 MiB 軽量化**）、日中バイリンガル自動切替、59種のアニメ（10,948フレーム）、黒窓なし VBS サイレント起動・キャラアイコン `.lnk`・ウィンドウアイコン・小頼フォント（SIL OFL 1.1）・`32×32` ピクセルカーソル |
-| [DeepSeekActionPet-v1.0.13-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.13/DeepSeekActionPet-v1.0.13-win-x64.zip) | **DeepSeek娘** | 243.6 MiB | 日中バイリンガル自動切替（日本語メイド人格＆長期記憶）、106種の透過アニメ、VBS サイレント起動・キャラアイコン `.lnk`・設定ウィンドウアイコン・小頼フォント・`32×32` ピクセルカーソル |
+| [GPTNiang-v0.8.48-electron-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.14/GPTNiang-v0.8.48-electron-win-x64.zip) | **GPT娘** | 332.9 MiB | `0.8.48-electron`：**P0 軽量化＋AI 会話＆長期記憶アップデート**（定常描画の `getImageData` 省略・ドロップシャドウ除去・IPC 間引き・待機時低頻度化・キャッシュ検証再利用・Codex 未導入時ワーカー待機＋OpenAI/DeepSeek/ローカル互換 AI 会話・自動長期記憶・時間帯/祝日認識）、576×576 高精細 59 種アニメ、日中バイリンガル切替＆VBS サイレント起動 |
+| [DeepSeekActionPet-v1.0.14-win-x64.zip](https://github.com/zfc55150-cmd/maid-desktop-pet/releases/download/v1.0.14/DeepSeekActionPet-v1.0.14-win-x64.zip) | **DeepSeek娘** | 243.6 MiB | 日中バイリンガル自動切替（日本語メイド人格＆長期記憶）、106種の透過アニメ、VBS サイレント起動・キャラアイコン `.lnk`・設定ウィンドウアイコン・小頼フォント・`32×32` ピクセルカーソル |
 
-> 💡 ダウンロード後は、同じリリースページにある `SHA256SUMS.txt` と比較してファイルが破損・改ざんされていないか確認できます（PowerShell 例：`Get-FileHash .\GPTNiang-v0.8.47-electron-win-x64.zip -Algorithm SHA256`）。
+> 💡 ダウンロード後は、同じリリースページにある `SHA256SUMS.txt` と比較してファイルが破損・改ざんされていないか確認できます（PowerShell 例：`Get-FileHash .\GPTNiang-v0.8.48-electron-win-x64.zip -Algorithm SHA256`）。
 
 ---
 
@@ -80,7 +80,7 @@
 
 ## 🔍 整合性セルフチェック / Integrity self-check
 
-GPT娘ポータブル版には、パッケージ内の **SHA-256 保護対象マニフェストファイル 292件**（`package-manifest.json` 登録数。ZIP 全体では起動用 `.cmd` / `.vbs` や説明書などポータブル外装 15 件を含む計 307 ファイル）と **動画クリップ 59本** の破損・改ざんを検査する公式セルフチェックツールが同梱されています。コマンドプロンプトで解凍先フォルダへ移動して実行してください：
+GPT娘ポータブル版には、パッケージ内の **SHA-256 保護対象マニフェストファイル 299件**（`package-manifest.json` 登録数。ZIP 全体では起動用 `.cmd` / `.vbs` や説明書などポータブル外装 15 件を含む計 314 ファイル）と **動画クリップ 59本** の破損・改ざんを検査する公式セルフチェックツールが同梱されています。コマンドプロンプトで解凍先フォルダへ移動して実行してください：
 
 ```bat
 cd /d "D:\Pets\GPTNiang"
@@ -88,7 +88,7 @@ node\node.exe app\package-doctor.cjs "%CD%"
 ```
 
 正常時の出力例：
-`{"ok":true,"version":"0.8.47-electron","releaseTag":"v1.0.13","files":292,"clips":59,"frames":10948,...}`
+`{"ok":true,"version":"0.8.48-electron","releaseTag":"v1.0.14","files":299,"clips":59,"frames":10948,...}`
 
 ---
 
