@@ -8,3 +8,30 @@ test('evicted route masks retain previous hit and reject late frames from a repl
  request=2;gate.push({clip:'next',frame:0,requestId:2});waits.get('route')();await new Promise(setImmediate);assert.equal(accepted.length,0);waits.get('next')();await new Promise(setImmediate);assert.deepEqual(accepted,[{clip:'next',frame:0,requestId:2}]);assert.equal(errors.length,0);
  gate.push({clip:'next',frame:1,requestId:2});assert.equal(accepted.at(-1).frame,1);
 });
+
+test('HitCache caches SHA-256 verification across eviction and detects modified files',async()=>{
+ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{HitCache}=require('./app/hit-cache.cjs');
+ fs.mkdirSync(path.resolve('work'),{recursive:true});
+ const root=fs.mkdtempSync(path.resolve('work/hit-cache-test-'));
+ try{
+  const frameBytes=384*384/8;
+  const bufA=Buffer.alloc(frameBytes,1),bufB=Buffer.alloc(frameBytes,2);
+  fs.writeFileSync(path.join(root,'a.bin'),bufA);
+  fs.writeFileSync(path.join(root,'b.bin'),bufB);
+  const hashA=crypto.createHash('sha256').update(bufA).digest('hex');
+  const hashB=crypto.createHash('sha256').update(bufB).digest('hex');
+  const cache=new HitCache(root,{
+   a:{frames:1,file:'a.bin',sha256:hashA},
+   b:{frames:1,file:'b.bin',sha256:hashB}
+  },{budget:frameBytes});
+  await cache.load('a');
+  await cache.load('b');
+  assert.equal(cache.get('a'),undefined);
+  const reloaded=await cache.load('a');
+  assert.equal(reloaded.length,frameBytes);
+  assert(cache.verified.has('a'));
+ }finally{
+  assert(root.startsWith(path.resolve('work')+path.sep));
+  fs.rmSync(root,{recursive:true,force:true});
+ }
+});

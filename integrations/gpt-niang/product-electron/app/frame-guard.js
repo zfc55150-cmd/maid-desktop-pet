@@ -1,13 +1,13 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.LabFrameGuard=api;})(globalThis,()=>{
  'use strict';
  class FrameGuard {
-  constructor(canvas,makeCanvas=()=>document.createElement('canvas')){this.canvas=canvas;this.makeCanvas=makeCanvas;this.scratch=makeCanvas();this.compose=null;this.probeSize=128;this.active=false;canvas.width=canvas.height=384;this.scratch.width=this.scratch.height=this.probeSize;canvas.style.opacity='0';this.scratch.getContext('2d',{willReadFrequently:true});}
+  constructor(canvas,makeCanvas=()=>document.createElement('canvas')){this.canvas=canvas;this.makeCanvas=makeCanvas;this.scratch=makeCanvas();this.compose=null;this.probeSize=64;this.active=false;canvas.width=canvas.height=384;this.scratch.width=this.scratch.height=this.probeSize;canvas.style.opacity='0';this.scratch.getContext('2d',{willReadFrequently:true});}
   hasPixels(context,w=this.probeSize,h=this.probeSize){const bytes=context.getImageData(0,0,w,h).data;for(let n=3;n<bytes.length;n+=4)if(bytes[n]>0)return true;return false;}
   canRelease(video){if(!video||video.readyState<2||video.seeking)return false;try{const source=this.scratch.getContext('2d');source.clearRect(0,0,this.probeSize,this.probeSize);source.drawImage(video,0,0,this.probeSize,this.probeSize);return this.hasPixels(source);}catch{return false;}}
-  copyVideo(video){
+  copyVideo(video,{skipProbe=false}={}){
    if(!video||video.readyState<2||video.seeking)return false;
    try{
-    const source=this.scratch.getContext('2d');source.clearRect(0,0,this.probeSize,this.probeSize);source.drawImage(video,0,0,this.probeSize,this.probeSize);if(!this.hasPixels(source))return false;
+    if(!skipProbe){const source=this.scratch.getContext('2d');source.clearRect(0,0,this.probeSize,this.probeSize);source.drawImage(video,0,0,this.probeSize,this.probeSize);if(!this.hasPixels(source))return false;}
     const w=video.videoWidth||384,h=video.videoHeight||384;
     if(this.canvas.width!==w)this.canvas.width=w;
     if(this.canvas.height!==h)this.canvas.height=h;
@@ -15,7 +15,7 @@
     this.canvas.style.opacity='1';return true;
    }catch{return false;/* Leave the previous valid presentation intact. */}
   }
-  present(video){if(!this.copyVideo(video))return false;this.persistent=true;this.active=false;return true;}
+  present(video,options={}){if(!this.copyVideo(video,options))return false;this.persistent=true;this.active=false;return true;}
   capture(video){
    // Preserve the exact last displayed frame, rather than a decoder that may
    // already have advanced while a press/action acknowledgement was in flight.

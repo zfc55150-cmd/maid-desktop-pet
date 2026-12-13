@@ -28,3 +28,35 @@ test('a known return is decoded in standby and used without reloading at the sea
  assert.equal(videos[0].src,'idle');
  player.dispose();
 });
+
+test('persistent guard probes on commit once and uses skipProbe during steady monitor while bounding frames',async()=>{
+ const videos=[new Video(),new Video()];
+ for(const video of videos){
+  video.play=()=>Promise.resolve();
+  video.currentTime=0;
+  video.loads=0;
+  video.load=function(){this.loads++;};
+ }
+ let canReleaseCalls=0;
+ const presentCalls=[];
+ const guard={
+  active:false,
+  persistent:false,
+  canRelease(){canReleaseCalls++;return true;},
+  present(_v,opts){presentCalls.push(Boolean(opts?.skipProbe));this.persistent=true;this.active=false;return true;},
+  capture(){this.active=true;return true;},
+  release(){this.active=false;}
+ };
+ const player=new Player(videos,clip=>clip,{guard,opacity:v=>Number(v.style.opacity)});
+ const pending=player.playSequence([{clip:'frontidle',frames:180,fps:30,loop:true}],{requestId:1});
+ videos[0].frame();
+ assert(await pending);
+ assert.equal(canReleaseCalls,0);
+ assert.deepEqual(presentCalls,[false]);
+ assert.equal(videos[0].style.opacity,'0');
+ for(let i=0;i<90;i++)videos[0].frame();
+ assert.equal(presentCalls.length,91);
+ assert(presentCalls.slice(1).every(v=>v===true));
+ assert.equal(player.frames.length,64);
+ player.dispose();
+});

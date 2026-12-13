@@ -87,7 +87,7 @@ class ProductHost {
   this.appVersion=prod?.version||pkg?.version||require('./performance-catalog.js').revision||'0.8.17-electron';
   this.isPortable=Boolean(prod?.portable||fs.existsSync(path.join(this.root,'portable')));
   this.releaseNotice=loadReleaseNotice(this.serviceRoot);
-  this.settings=new SettingsStore(path.join(dataDir,'settings.json'));this.forms=new SettingsStore(path.join(dataDir,'pet-form.json'));this.experience=new SettingsStore(path.join(dataDir,'experience-preferences.json'));this.audio=new SettingsStore(path.join(dataDir,'audio-preferences.json'));this.updatePreferences=new SettingsStore(path.join(dataDir,'update-preferences.json'));this.startedAt=Date.now();this.updateChild=null;this.releaseCheckPromise=null;this.children=new Set();this.detachedChildren=new Set();this.task={phase:'idle',active:0};this.closed=false;this.lastWorkerProbe=0;this.workerFailures=0;this.lastCodexProbe=0;this.codexInstalledCache=false;this.lastRefreshQuota=null;this.lastAutoQuote=0;this.lastQuote=null;this.lastCompletion=0;this.errors=[];this.activityCache=new Map();
+  this.settings=new SettingsStore(path.join(dataDir,'settings.json'));this.forms=new SettingsStore(path.join(dataDir,'pet-form.json'));this.experience=new SettingsStore(path.join(dataDir,'experience-preferences.json'));this.audio=new SettingsStore(path.join(dataDir,'audio-preferences.json'));this.updatePreferences=new SettingsStore(path.join(dataDir,'update-preferences.json'));this.startedAt=Date.now();this.updateChild=null;this.releaseCheckPromise=null;this.children=new Set();this.detachedChildren=new Set();this.task={phase:'idle',active:0};this.closed=false;this.lastWorkerProbe=0;this.nextCodexWorkerCheck=0;this.workerFailures=0;this.lastCodexProbe=0;this.codexInstalledCache=false;this.lastRefreshQuota=null;this.lastAutoQuote=0;this.lastQuote=null;this.lastCompletion=0;this.errors=[];this.activityCache=new Map();
   if(!this.testOnly&&this.settings.canSave&&this.settings.value.followHost!==false){try{this.settings.update({followHost:false});}catch{}}
  }
  codexInstalled(force=false){
@@ -122,15 +122,27 @@ class ProductHost {
  nextQuote(){const rows=this.quoteRows(),choices=rows.filter(r=>r.text!==this.lastQuote),pool=choices.length?choices:rows;if(!pool.length){const defaults=i18n.defaultQuotes(this.resolvedLanguage()),alt=defaults.filter(t=>t!==this.lastQuote),picked=(alt.length?alt:defaults)[0]||i18n.defaultQuote(this.resolvedLanguage());this.lastQuote=picked;return picked;}let n=Math.random()*pool.reduce((sum,r)=>sum+r.weight,0);const picked=pool.find(r=>(n-=r.weight)<0)||pool.at(-1);this.lastQuote=picked.text;return picked.text;}
  saveQuotes(rows){if(!Array.isArray(rows)||rows.length>5000)throw Error('INVALID_QUOTES');const prior=new Map(this.quoteRows().map(r=>[r.text,r.weight]));const value=rows.map(r=>({text:typeof r==='string'?r:r?.text,weight:typeof r==='string'?prior.get(r.trim())??1:r?.weight??1}));if(value.some(r=>typeof r.text!=='string'||!r.text.trim()||r.text.length>200||bounded(r.weight,.0001,1000,null)===null))throw Error('INVALID_QUOTES');const store=new SettingsStore(path.join(this.dataDir,'quotes.json'));store.update({version:1,quotes:value});return this.quoteRows();}
  note(code){if(this.errors.at(-1)!==code){if(this.errors.length===64)this.errors.shift();this.errors.push(code);}}
+ cleanupStaleActivity(maxAgeMs=24*3600*1000){
+  const folder=path.join(this.dataDir,'activity'),cutoff=Date.now()-maxAgeMs;
+  try{
+   for(const name of fs.readdirSync(folder)){
+    if(!/^[a-f0-9]{32}\.json$/.test(name))continue;
+    const full=path.join(folder,name);
+    try{if(fs.statSync(full).mtimeMs<cutoff)fs.unlinkSync(full);}catch{}
+   }
+  }catch{}
+ }
  async start(){
-  if(this.testOnly)return;const state=await import(pathToFileURL(path.join(this.serviceRoot,'dragon-animation/activity-state.mjs')).href);this.selectDisplay=state.selectDisplay;
+  if(this.testOnly)return;this.cleanupStaleActivity();const state=await import(pathToFileURL(path.join(this.serviceRoot,'dragon-animation/activity-state.mjs')).href);this.selectDisplay=state.selectDisplay;
   const {ActivityWatch}=await import(pathToFileURL(path.join(this.serviceRoot,'dragon-animation/activity-watch.mjs')).href),{CompletionMonitor}=await import(pathToFileURL(path.join(this.serviceRoot,'completion-monitor.mjs')).href);
   const codexHome=process.env.CODEX_HOME||path.join(os.homedir(),'.codex'),pauseFile=path.join(this.dataDir,'task-observers-paused.flag');
   this.activity=new ActivityWatch({codexHome,stateDir:path.join(this.dataDir,'activity'),pauseFile,healthFile:path.join(this.dataDir,'activity/observer-health.json')});
   this.completion=new CompletionMonitor({codexHome,stateFile:path.join(this.dataDir,'completion-monitor-state.json'),pauseFile,onNotification:()=>{if(this.prefs().taskCompletionBubble)this.onCompletion();}});
   await this.activity.start();if(this.closed){this.activity.stop();return;}this.completion.start();this.ensureWorker();
  }
- ensureWorker(){if(this.testOnly||this.closed||this.workerFailures>=8)return;const backoff=Math.min(60000,5000*Math.pow(2,this.workerFailures));if(Date.now()-this.lastWorkerProbe<backoff)return;this.lastWorkerProbe=Date.now();const health=readJson(path.join(this.dataDir,'worker-status.json'));if(health&&Date.now()-health.at<5000){try{process.kill(health.pid,0);this.workerFailures=0;return;}catch{}}
+ ensureWorker(){if(this.testOnly||this.closed||this.workerFailures>=8)return;const now=Date.now(),backoff=Math.min(60000,5000*Math.pow(2,this.workerFailures));if(now-this.lastWorkerProbe<backoff)return;this.lastWorkerProbe=now;const health=readJson(path.join(this.dataDir,'worker-status.json'));if(health&&now-health.at<5000){try{process.kill(health.pid,0);this.workerFailures=0;return;}catch{}}
+  if(now<this.nextCodexWorkerCheck)return;
+  if(!this.codexInstalled()){const status=publicQuota(readJson(path.join(this.dataDir,'status.json')));if(!status.connected){this.nextCodexWorkerCheck=now+60000;return;}}
   const config=readJson(this.configPath);if(!config?.nodePath)return;const spawnedAt=Date.now(),child=this.spawnNode(config.nodePath,[path.join(this.serviceRoot,'watch.mjs'),this.configPath,String(process.pid),'--inherit-stop'],{windowsHide:true,stdio:'ignore'});this.children.add(child);child.once('exit',code=>{this.children.delete(child);if(code!==0&&Date.now()-spawnedAt<10000)this.workerFailures++;else this.workerFailures=0;});child.once('error',()=>{this.children.delete(child);this.workerFailures++;this.note('QUOTA_WORKER_START_FAILED');});
  }
  tick(){this.ensureWorker();this.checkAutomaticUpdate();const prefs=this.prefs();if(!prefs.dragonCodexEnabled||prefs.observationPaused){this.task={phase:'idle',active:0};return this.snapshot();}if(this.selectDisplay){const folder=path.join(this.dataDir,'activity');let files=[];try{files=fs.readdirSync(folder).filter(n=>/^[a-f0-9]{32}\.json$/.test(n)).slice(0,512);}catch{}const seen=new Set(files),items=[];for(const k of this.activityCache.keys())if(!seen.has(k))this.activityCache.delete(k);for(const n of files){const full=path.join(folder,n);try{const mtime=fs.statSync(full).mtimeMs,cached=this.activityCache.get(n);if(cached&&cached.mtime===mtime){if(cached.val)items.push(cached.val);continue;}const val=readJson(full);this.activityCache.set(n,{mtime,val});if(val)items.push(val);}catch{}}this.task=this.selectDisplay(items);}return this.snapshot();}
@@ -143,9 +155,10 @@ class ProductHost {
  spawnUpstreamUpdate(mode='manual'){if(this.testOnly||this.isPortable||this.closed||this.updateChild)return false;const node=readJson(this.configPath)?.nodePath;if(!node)return false;const child=this.spawnNode(node,[path.join(this.compatRoot,'runtime/update.mjs'),path.join(this.compatRoot,'installation.json'),mode],{windowsHide:true,stdio:'ignore'});this.updateChild=child;this.children.add(child);const done=()=>{this.children.delete(child);if(this.updateChild===child)this.updateChild=null;};child.once('exit',done);child.once('error',()=>{done();this.note('UPDATE_CHECK_FAILED');});return true;}
  checkAutomaticUpdate(){if(this.testOnly||this.closed||Date.now()-this.startedAt<30000||!this.isUpdateAutomatic())return;this.checkReleaseNotice('automatic');if(this.isPortable)return;const status=readJson(path.join(this.dataDir,'update-status.json'));if(Date.now()<(status?.nextCheckAt||0))return;this.spawnUpstreamUpdate('automatic');}
  checkUpdate(mode='manual'){if(this.closed)return false;const noticePromise=this.checkReleaseNotice(mode);this.spawnUpstreamUpdate(mode);return noticePromise;}
- async refresh(){if(this.testOnly)return {ok:false,testOnly:true};this.codexInstalled(true);const {requestRefresh}=await import(pathToFileURL(path.join(this.serviceRoot,'refresh-client.mjs')).href);const config=readJson(this.configPath);if(!config){this.lastRefreshQuota=publicQuota({ok:false,queryOk:false,checkedAt:Date.now(),errorCode:'NO_CONFIG',error:i18n.t(this.resolvedLanguage(),'codex.noConfig')});return this.lastRefreshQuota;}const raw=await requestRefresh(config,this.configPath);this.lastRefreshQuota=publicQuota({...raw,checkedAt:Number.isFinite(raw?.checkedAt)?raw.checkedAt:Date.now()});return this.lastRefreshQuota;}
+ async refresh(){if(this.testOnly)return {ok:false,testOnly:true};this.nextCodexWorkerCheck=0;if(this.codexInstalled(true))this.ensureWorker();const {requestRefresh}=await import(pathToFileURL(path.join(this.serviceRoot,'refresh-client.mjs')).href);const config=readJson(this.configPath);if(!config){this.lastRefreshQuota=publicQuota({ok:false,queryOk:false,checkedAt:Date.now(),errorCode:'NO_CONFIG',error:i18n.t(this.resolvedLanguage(),'codex.noConfig')});return this.lastRefreshQuota;}const raw=await requestRefresh(config,this.configPath);this.lastRefreshQuota=publicQuota({...raw,checkedAt:Number.isFinite(raw?.checkedAt)?raw.checkedAt:Date.now()});return this.lastRefreshQuota;}
  async loginCodex(){
   if(this.testOnly)return {ok:false,testOnly:true};
+  this.nextCodexWorkerCheck=0;
   const configured=this.configPath?readJson(this.configPath)?.codexPath:null;
   const cli=resolveCodexCli(configured);
   this.lastCodexProbe=Date.now();

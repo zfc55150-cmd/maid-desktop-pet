@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src file:">
+  <title>和她聊聊</title>
+  <link rel="stylesheet" href="chat-input.css">
+</head>
+<body>
+  <section class="chat-card" aria-label="对话输入框">
+    <header class="chat-head">
+      <span id="chat-title" data-i18n="chat.title">和她聊聊</span>
+      <div class="chat-actions">
+        <button id="chat-settings" type="button" data-i18n="chat.settings">设置</button>
+        <button id="chat-close" type="button" data-i18n="chat.close">关闭</button>
+      </div>
+    </header>
+    <textarea id="chat-input" rows="3" maxlength="6000" data-i18n-placeholder="chat.placeholder" placeholder="想和龙娘聊什么？Enter 发送，Shift+Enter 换行…"></textarea>
+    <div id="chat-error" class="chat-error" role="status" aria-live="polite"></div>
+    <footer class="chat-foot">
+      <small id="chat-hint" data-i18n="chat.hint">Enter 发送 · Shift+Enter 换行 · Esc 关闭</small>
+      <button id="chat-send" class="primary" type="button" data-i18n="chat.send">发送</button>
+    </footer>
+  </section>
+  <script src="i18n.js"></script>
+  <script src="chat-input.js"></script>
+</body>
+</html>

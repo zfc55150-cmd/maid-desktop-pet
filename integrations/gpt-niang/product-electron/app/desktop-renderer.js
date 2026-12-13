@@ -9,7 +9,7 @@
  const config=await window.desktop.config();if(!config.safeMode){try{LabPerformanceCatalog.configure(config.animation);}catch{window.desktop.status({ok:false,error:'RENDERER_MANIFEST_FAILED'});}}
  const stage=document.querySelector('main'),figure=document.querySelector('.figure'),staticImage=document.getElementById('static');
  const guard=new LabFrameGuard.FrameGuard(document.getElementById('guard')),player=new LabVideoPlayer.Player([...document.querySelectorAll('video')],name=>config.clips[name].url,{guard,idleClip:'frontidle'});
- let product=null,shown=null,current=null,pressAnimation=null,geometryFrame=null,imageReady=Promise.resolve(),stateEpoch=0,clickPoint=null;
+ let product=null,shown=null,current=null,pressAnimation=null,geometryFrame=null,imageReady=Promise.resolve(),stateEpoch=0,clickPoint=null,lastPointerInsideAt=0,lastFrameSent={clip:null,requestId:0,visible:null,at:0};
  const nameBox=document.getElementById('pet-name'),nameStyle=document.createElement('style');
  nameStyle.textContent=PetShared.TOOLTIP_CSS+'#pet-name{z-index:4;--pet-size:580px}html[lang="ja"] #pet-name{font-family:'+(window.GptNiangI18n?GptNiangI18n.fontStack('ja','bubble'):"'ShangshouSoftCandy','Yu Gothic UI','Meiryo','BIZ UDPGothic','Hiragino Kaku Gothic ProN','Segoe UI',sans-serif")+'}';
  document.head.append(nameStyle);
@@ -20,7 +20,7 @@
   const point=PetShared.tooltipPlacement(hover,{w:nameBox.offsetWidth,h:nameBox.offsetHeight},{x:4,y:4,w:innerWidth-8,h:innerHeight-8},480*PetShared.TOOLTIP_GAP_RATIO);
   nameBox.style.left=point.x+'px';nameBox.style.top=point.y+'px';nameBox.classList.add('is-on');
  }
- window.desktop.onHover(point=>{hover=point;drawName();});
+ window.desktop.onHover(point=>{if(point)lastPointerInsideAt=performance.now();hover=point;drawName();});
  let pressSound=null,releaseSound=null,pendingRelease=false;
  function stopSound(){for(const sound of [pressSound,releaseSound])if(sound){sound.pause();sound.currentTime=0;}pendingRelease=false;}
  function sound(slot){if(product.prefs.form!=='bust'&&product.prefs.characterId==='gpt-dragon'||!product.audio.enabled||product.audio.volume<=0)return;if(slot==='press'){stopSound();if(pressSound)pressSound.play().catch(()=>{});}else if(pressSound&&!pressSound.paused&&!pressSound.ended){pendingRelease=true;}else releaseSound?.play().catch(()=>{});}
@@ -29,7 +29,7 @@
   figure.classList.toggle('colored',next.appearance.scope==='full');figure.style.animationPlayState=next.prefs.colorPaused?'paused':'running';
  }
  applyState(config.product);if(product.fontUrl)new FontFace('ShangshouSoftCandy','local("SSRuanTangTi"), local("上首软糖体"), url("'+product.fontUrl+'")').load().then(font=>{document.fonts.add(font);drawName();}).catch(()=>{});updateAudio();stage.style.cursor='url("'+product.cursors.grab+'") 16 16,grab';
- player.onFrame=data=>{if(product.display.mode==='static')return;shown=data;window.desktop.frame(data);};player.onEnd=data=>window.desktop.media({type:'ended',...data});player.onError=data=>window.desktop.media({type:'error',...data});
+ player.onFrame=data=>{if(product.display.mode==='static')return;shown=data;const now=performance.now(),totalFrames=config.clips?.[data.clip]?.frames||180,atEdge=data.frame<12||data.frame>=totalFrames-12,active=config.smoke||pointer.held||flightFrame!==null||data.clip==='flutter'||now-lastPointerInsideAt<1500||atEdge,changed=data.clip!==lastFrameSent.clip||data.requestId!==lastFrameSent.requestId||data.visible!==lastFrameSent.visible||data.frame===0;if(active||changed||now-lastFrameSent.at>=250){lastFrameSent={clip:data.clip,requestId:data.requestId,visible:data.visible,at:now};window.desktop.frame(data);}};player.onEnd=data=>window.desktop.media({type:'ended',...data});player.onError=data=>window.desktop.media({type:'error',...data});
  let dragPrev=null,dragResetTimer=null;
  function clearDragTilt(){clearTimeout(dragResetTimer);dragResetTimer=null;dragPrev=null;figure.style.transform='';}
  function updateDragTilt(e){if(!pointer.held||e.pointerId!==pointer.pointerId)return;const now=performance.now(),x=Number.isFinite(e.screenX)?e.screenX:e.clientX,y=Number.isFinite(e.screenY)?e.screenY:e.clientY;if(dragPrev){const dt=Math.max(8,now-dragPrev.at),vx=(x-dragPrev.x)/dt,vy=(y-dragPrev.y)/dt,speed=Math.hypot(vx,vy);if(speed>.08){const deg=Math.max(-6,Math.min(6,vx*2.8)),stretch=Math.min(.024,speed*.007);figure.style.transform=`rotate(${deg.toFixed(2)}deg) scale(${(1-stretch*.35).toFixed(3)},${(1+stretch).toFixed(3)})`;clearTimeout(dragResetTimer);dragResetTimer=setTimeout(()=>{figure.style.transform='';},110);}}dragPrev={x,y,at:now};}
@@ -63,8 +63,8 @@
   function pulse(){window.desktop.flightFrame(data.serial);flightFrame=requestAnimationFrame(pulse);}
   flightFrame=requestAnimationFrame(pulse);
  });
- stage.addEventListener('pointerdown',e=>pointer.begin(e));
- window.addEventListener('mousemove',()=>{if(!pointer.held)window.desktop.input({kind:'hover'});});
+ stage.addEventListener('pointerdown',e=>{lastPointerInsideAt=performance.now();pointer.begin(e);});
+ window.addEventListener('mousemove',()=>{lastPointerInsideAt=performance.now();if(!pointer.held)window.desktop.input({kind:'hover'});});
  window.addEventListener('pointermove',e=>{pointer.move(e);updateDragTilt(e);});window.addEventListener('pointerup',e=>{if(e.button===0)pointer.end(false,e);});window.addEventListener('pointercancel',e=>pointer.end(true,e));stage.addEventListener('lostpointercapture',e=>pointer.lost(e));
  stage.addEventListener('contextmenu',e=>{e.preventDefault();pointer.end(true);player.freeze();window.desktop.input({kind:'menu'});});window.addEventListener('blur',()=>pointer.end(true));
  const inputHealth=setInterval(()=>window.desktop.status({input:pointer.status()}),1000);

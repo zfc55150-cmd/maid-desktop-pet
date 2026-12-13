@@ -1,16 +1,17 @@
 'use strict';
 (async()=>{
- let state=null,dirty=false,saving=false,currentTab='quota',appliedLang='';
+ let state=null,dirty=false,saving=false,currentTab='quota',appliedLang='',chatSnapshot=null,chatDirty=false;
+ const PROVIDER_DEFAULTS={openai:{baseUrl:'https://api.openai.com/v1',model:'gpt-4o-mini'},deepseek:{baseUrl:'https://api.deepseek.com',model:'deepseek-chat'},custom:{baseUrl:'',model:''}};
  const draft=new PetPreferenceDraft.Draft();
  const el=id=>document.getElementById(id),form=el('preferences');
  const lang=()=>state?.resolvedLanguage==='ja'?'ja':'zh-CN';
  const tr=(key,vars)=>window.GptNiangI18n?GptNiangI18n.t(lang(),key,vars):key;
  const locale=()=>window.GptNiangI18n?GptNiangI18n.intlLocale(lang()):(lang()==='ja'?'ja-JP':'zh-CN');
- const command=async(kind,values={})=>{try{const result=await window.product.command({kind,...values});if(result?.error){el('notice').textContent=result.error==='PREFERENCES_CHANGED'?tr('notice.preferencesChanged'):tr('panel.notice.saveFailed');return null;}return result;}catch{el('notice').textContent=tr('panel.notice.saveCatch');return null;}};
+ const command=async(kind,values={})=>{try{const result=await window.product.command({kind,...values});if(result?.error){el('notice').textContent=result.message||(result.error==='PREFERENCES_CHANGED'?tr('notice.preferencesChanged'):tr('panel.notice.saveFailed'));return null;}return result;}catch{el('notice').textContent=tr('panel.notice.saveCatch');return null;}};
  const node=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;for(const [k,v]of Object.entries(attrs))n[k]=v;return n;};
  const formatAmount=n=>Number.isInteger(n)?String(n):n.toFixed(2).replace(/\.?0+$/,'');
  function updateHeader(){
-  const keys={quota:['panel.page.quota.title','panel.page.quota.desc'],settings:['panel.page.settings.title','panel.page.settings.desc'],quotes:['panel.page.quotes.title','panel.page.quotes.desc'],characters:['panel.page.characters.title','panel.page.characters.desc']};
+  const keys={quota:['panel.page.quota.title','panel.page.quota.desc'],chat:['panel.page.chat.title','panel.page.chat.desc'],settings:['panel.page.settings.title','panel.page.settings.desc'],quotes:['panel.page.quotes.title','panel.page.quotes.desc'],characters:['panel.page.characters.title','panel.page.characters.desc']};
   const pair=keys[currentTab]||keys.quota;
   el('page-title').textContent=tr(pair[0]);
   el('page-description').textContent=tr(pair[1]);
@@ -128,15 +129,53 @@
    el('scale-value').textContent=p.scale.toFixed(1)+'×';
    el('bubble-value').textContent=p.bubbleScale.toFixed(1)+'×';
   }
+  if(currentTab==='chat'&&chatSnapshot)renderChatStatus(next.chatSummary?.memoryStatus||chatSnapshot.memoryStatus);
+ }
+ function renderChatStatus(status){
+  const badge=el('chat-memory-status');
+  if(!badge)return;
+  const s=['idle','scheduled','updating','error'].includes(status)?status:'idle';
+  badge.className='pill'+(s==='updating'?' is-ok':s==='error'?' is-off':'');
+  badge.textContent=tr('panel.chat.memoryStatus.'+s);
+ }
+ function renderChat(cs,{forceFields=false}={}){
+  if(!cs)return;
+  chatSnapshot=cs;
+  renderChatStatus(cs.memoryStatus);
+  if(forceFields||!chatDirty){
+   el('chat-provider').value=cs.provider||'openai';
+   el('chat-base-url').value=cs.baseUrl||'';
+   el('chat-model').value=cs.model||'';
+   el('chat-api-key').value='';
+   el('chat-prompt').value=cs.prompt||'';
+   el('chat-auto-memory').checked=cs.autoMemoryEnabled!==false;
+   el('chat-memory').value=cs.memory||'';
+   chatDirty=false;
+  }
+  el('chat-api-key').placeholder=cs.hasKey?tr('panel.chat.apiKeySaved'):tr('panel.chat.apiKeyEmpty');
+  el('chat-clear-key').disabled=!cs.hasKey;
+  const msgs=Array.isArray(cs.messages)?cs.messages:[];
+  el('chat-history-count').textContent=msgs.length?`(${msgs.length})`:'';
+  el('chat-history').value=msgs.length?msgs.map(m=>(m.role==='user'?'User: ':'AI: ')+m.content).join('\n\n'):tr('panel.chat.historyEmpty');
+  el('chat-copy-history').disabled=!msgs.length;
+  el('chat-clear-history').disabled=cs.busy||(!msgs.length&&!cs.memory);
+ }
+ async function loadChat({forceFields=false}={}){
+  const cs=await command('chat-state');
+  if(cs&&!cs.error)renderChat(cs,{forceFields});
  }
  async function tab(name){
-  if(!['quota','settings','quotes','characters'].includes(name))name='quota';
+  if(!['quota','chat','settings','quotes','characters'].includes(name))name='quota';
+  const prevTab=currentTab;
   currentTab=name;
   updateHeader();
+  if(prevTab==='chat'&&name!=='chat')void command('chat-memory-pause',{paused:false});
+  if(name==='chat')void command('chat-memory-pause',{paused:true});
   el('save-preferences').hidden=name!=='settings';
   el('reload-preferences').hidden=name!=='settings';
   for(const section of document.querySelectorAll('.tab'))section.hidden=section.id!==name;
   for(const button of el('tabs').children)button.classList.toggle('active',button.dataset.tab===name);
+  if(name==='chat')await loadChat({forceFields:!chatDirty});
   if(name==='quotes'){
    const triggers=await command('triggers-read');
    if(triggers)el('trigger-editor').value=triggers.join('\n');
@@ -161,8 +200,28 @@
  el('tabs').onclick=e=>{if(e.target.dataset.tab)tab(e.target.dataset.tab);};
  el('f-language').onchange=async()=>{
   const next=await command('language',{language:el('f-language').value});
-  if(next){render(next);el('notice').textContent=tr('panel.notice.languageChanged');}
+  if(next){render(next);if(currentTab==='chat')void loadChat();el('notice').textContent=tr('panel.notice.languageChanged');}
   else{el('f-language').value=state?.prefs?.language||'auto';}
+ };
+ el('chat-provider').onchange=()=>{
+  chatDirty=true;
+  const preset=PROVIDER_DEFAULTS[el('chat-provider').value];
+  if(preset&&el('chat-provider').value!=='custom'){el('chat-base-url').value=preset.baseUrl;el('chat-model').value=preset.model;}
+ };
+ for(const id of ['chat-base-url','chat-model','chat-api-key','chat-prompt','chat-memory'])el(id).oninput=()=>{chatDirty=true;};
+ el('chat-auto-memory').onchange=()=>{chatDirty=true;};
+ el('chat-reset-prompt').onclick=()=>{chatDirty=true;el('chat-prompt').value=chatSnapshot?.defaultPrompt||'';};
+ el('chat-clear-key').onclick=async()=>{const res=await command('chat-save',{clearKey:true,revision:chatSnapshot?.revision});if(res&&!res.error){renderChat(res);el('notice').textContent=tr('panel.chat.keyCleared');}};
+ el('chat-save').onclick=async()=>{
+  const res=await command('chat-save',{provider:el('chat-provider').value,baseUrl:el('chat-base-url').value,model:el('chat-model').value,apiKey:el('chat-api-key').value,prompt:el('chat-prompt').value,memory:el('chat-memory').value,autoMemoryEnabled:el('chat-auto-memory').checked,revision:chatSnapshot?.revision});
+  if(res&&!res.error){renderChat(res,{forceFields:true});el('notice').textContent=tr('panel.chat.saved');}
+ };
+ el('chat-reload').onclick=async()=>{await loadChat({forceFields:true});el('notice').textContent=tr('panel.chat.reloaded');};
+ el('chat-open-input').onclick=()=>command('chat-open');
+ el('chat-copy-history').onclick=async()=>{try{await navigator.clipboard.writeText(el('chat-history').value);el('notice').textContent=tr('panel.chat.copied');}catch{}};
+ el('chat-clear-history').onclick=async()=>{
+  const res=await command('chat-clear',{includeBackup:el('chat-clear-backup').checked,clearMemory:el('chat-clear-memory').checked,revision:chatSnapshot?.revision});
+  if(res&&!res.error){renderChat(res,{forceFields:true});el('notice').textContent=tr('panel.chat.cleared');}
  };
  form.oninput=e=>{const c=e.target;if(c.name)draft.change(c.name,c.type==='checkbox'?c.checked:c.type==='range'||c.type==='number'?Number(c.value):c.value);dirty=draft.dirty;el('scale-value').textContent=Number(form.elements.scale.value).toFixed(1)+'×';el('bubble-value').textContent=Number(form.elements.bubbleScale.value).toFixed(1)+'×';};
  form.onsubmit=async e=>{e.preventDefault();if(saving)return;saving=true;el('save-preferences').disabled=true;for(const section of form.querySelectorAll('fieldset'))section.disabled=true;try{const result=await command('preferences',draft.payload());if(result){draft.reset(result.prefs);dirty=false;render(result);el('notice').textContent=tr('panel.notice.saved');}}finally{saving=false;if(state)render(state);}};

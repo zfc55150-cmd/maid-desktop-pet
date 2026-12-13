@@ -14,6 +14,7 @@
    this.pendingCancel?.();return this.switch(copy,0,token);
   }
   record(event){if(this.trace.length===512)this.trace.shift();this.trace.push(event);}
+  recordFrame(entry){if(this.frames.length>=64)this.frames.shift();this.frames.push(entry);}
   returnToIdle(step,owner){
    if(this.clip===step.clip&&this.front>=0&&this.sequence&&this.retain(owner))return Promise.resolve(true);
    return this.playSequence([{...step,reuse:true}],owner);
@@ -43,10 +44,11 @@
       frameId=null;if(settled||!current()){complete(false);return;}
       // A callback can precede a usable alpha surface. Keep the single old
       // presentation until the hidden decoder actually contains character pixels.
-      if(this.env.guard?.canRelease&&!this.env.guard.canRelease(target)){
+      if(this.env.guard?.present){
+       if(!this.env.guard.present(target)){target.play().catch(error);frameId=target.requestVideoFrameCallback(commit);return;}
+      }else if(this.env.guard?.canRelease&&!this.env.guard.canRelease(target)){
        target.play().catch(error);frameId=target.requestVideoFrameCallback(commit);return;
       }
-      if(this.env.guard?.present&&!this.env.guard.present(target)){target.play().catch(error);frameId=target.requestVideoFrameCallback(commit);return;}
       // A decoded-frame callback can precede the queued loadeddata event.
       // Commit must establish this step's rate before publishing or playing it.
       try{target.playbackRate=initialRate;}catch{error();return;}
@@ -63,7 +65,7 @@
       this.lastMetadata={...metadata};
       this.record({event:'commit',clip:step.clip,token,at:this.env.now(),firstMediaTime:metadata.mediaTime});
       this.bindEnd(target,steps,index,token,presentation);
-      if(this.frames.length<16384)this.frames.push({clip:step.clip,token,mediaTime:metadata.mediaTime,presentedFrames:metadata.presentedFrames,at:now});
+      this.recordFrame({clip:step.clip,token,mediaTime:metadata.mediaTime,presentedFrames:metadata.presentedFrames,at:now});
       this.publish(target,step,token,metadata);
       this.monitor(target,step,token,presentation);target.play().catch(()=>{if(current())this.onError?.({...step.owner,clip:step.clip,code:'MEDIA_PLAY_FAILED'});});complete(true);this.prewarmNext(steps,index);
     };
@@ -109,11 +111,11 @@
    this.monitorCancel=()=>{if(this.pulseId!==null)this.env.cancelRaf(this.pulseId);if(frameId!==null)video.cancelVideoFrameCallback(frameId);video.removeEventListener('error',failed);this.pulseId=null;frameId=null;};
    const frame=(now,m)=>{if(!current())return;
     if(step.rateTransition&&m.mediaTime*step.fps+1e-6>=step.rateTransition.frame)video.playbackRate=step.rateTransition.speed;
-    if(this.env.guard?.present&&!this.env.guard.present(video)){frameId=video.requestVideoFrameCallback(frame);return;}
+    if(this.env.guard?.present){const skipProbe=Boolean(!this.retiring&&!this.env.guard.active&&this.env.guard.persistent);if(!this.env.guard.present(video,{skipProbe})){frameId=video.requestVideoFrameCallback(frame);return;}}
     this.lastMetadata={...m};
     const retiring=this.retiring;
     if(retiring&&retiring.target===video&&retiring.presentation===presentation&&!video.seeking&&(!this.env.guard?.active||!this.env.guard.canRelease||this.env.guard.canRelease(video))){retiring.old.style.opacity='0';retiring.old.pause();video.style.transition='none';video.style.opacity=this.env.guard?.persistent?'0':'1';this.env.guard?.release();this.retiring=null;}
-    if(this.frames.length<16384)this.frames.push({clip:step.clip,token,mediaTime:m.mediaTime,presentedFrames:m.presentedFrames,at:now});
+    this.recordFrame({clip:step.clip,token,mediaTime:m.mediaTime,presentedFrames:m.presentedFrames,at:now});
     this.publish(video,step,token,m);
     frameId=video.requestVideoFrameCallback(frame);
    };frameId=video.requestVideoFrameCallback(frame);
